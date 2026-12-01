@@ -1,0 +1,5 @@
+# Online grasp-selection development and held-out plan
+
+The two smoke records were produced while the integration was under development, before final commit `e2f4a2c`, and must not be treated as a held-out evaluation. Seed 1080 completed with ACT before recovery; seed 1030 was selected because it was a known development failure. On 1030 the bandit screened three candidates, chose low, completed the task and wrote the simulator task reward to `smoke-memory.json`. That early smoke memory lacks seed provenance and is not the frozen evaluation memory.
+
+`training-1030.json` is the frozen evaluation memory, built from the three existing candidate records at seed 1030. Its SHA-256 is `229b44f33f24320f08af9aa2f4f84338f48f024ccab29c042cc47c9af244d4bd`. The source outcomes predate the corrected path checker and contain only one object position. Success refers to the full simulator task after lift, not verified hold or causal grasp quality. `heldout-plan.json` describes the ongoing 20-position, three-condition grouped evaluation; until the results are complete and independently checked, it is a plan rather than a result. Captures are saved locally and not committed.
