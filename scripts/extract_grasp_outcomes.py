@@ -31,7 +31,10 @@ def extract(meta, time, xyz, contacts):
     if start >= len(time) or end <= start or checks[0]["time_s"] > time[-1] + 1e-5:
         raise ValueError("events fall outside recorded observations")
     lift = float(np.max(xyz[start:end, 2]) - xyz[start, 2])
-    bilateral = bool(np.any(contacts[start:min(end, len(contacts))]))
+    # contacts[j] describes the transition from observation j to j+1.
+    # Do not include the transition after the lift-check observation.
+    contact_end = min(int(np.searchsorted(time, checks[0]["time_s"], side="left")), len(contacts))
+    bilateral = bool(np.any(contacts[start:contact_end]))
     return {"status": "evaluated_lift_proxy", "label": int(lift >= .05 and bilateral),
             "peak_lift_since_closing_m": lift, "bilateral_contact_seen": bilateral,
             "closing_time_s": closing["time_s"], "lift_check_time_s": checks[0]["time_s"]}

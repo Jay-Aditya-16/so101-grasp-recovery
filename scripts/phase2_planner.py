@@ -35,7 +35,19 @@ def check_pose(robot, q, target, max_position_error_m=0.005, min_direction_dot=0
 
 def inspect_path(robot, start, end, samples=101, allow_cube_contact=False):
     """Sample joint interpolation for robot contacts; this is not continuous collision checking."""
+    start, end = np.asarray(start, dtype=float), np.asarray(end, dtype=float)
+    if start.shape != (5,) or end.shape != (5,) or not np.isfinite(start).all() or not np.isfinite(end).all():
+        raise ValueError("path endpoints must be finite five-joint vectors")
+    if type(samples) is not int or samples < 2:
+        raise ValueError("at least two path samples are required")
     m = robot.model
+    jaw_bodies = set()
+    if allow_cube_contact:
+        for name in ("gripper", "moving_jaw_so101_v1"):
+            body = mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_BODY, name)
+            if body < 0:
+                raise ValueError(f"missing jaw body: {name}")
+            jaw_bodies.add(body)
     data = mujoco.MjData(m)
     data.qpos[:] = robot.data.qpos
     root = int(m.jnt_bodyid[m.joint("shoulder_pan").id])
@@ -52,7 +64,8 @@ def inspect_path(robot, start, end, samples=101, allow_cube_contact=False):
         mujoco.mj_forward(m, data)
         for c in data.contact:
             b1, b2 = int(m.geom_bodyid[c.geom1]), int(m.geom_bodyid[c.geom2])
-            if allow_cube_contact and robot.cube_id in (b1, b2):
+            if allow_cube_contact and ((b1 == robot.cube_id and b2 in jaw_bodies) or
+                                       (b2 == robot.cube_id and b1 in jaw_bodies)):
                 continue
             if (b1 in robot_bodies or b2 in robot_bodies) and c.dist < -0.001:
                 collisions.append({"sample": i, "geom1": mujoco.mj_id2name(m, mujoco.mjtObj.mjOBJ_GEOM, c.geom1),
