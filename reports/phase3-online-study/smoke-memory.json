@@ -1,0 +1,17 @@
+{
+  "schema": "so101-grasp-bandit-beta-v1",
+  "candidates": [
+    "low",
+    "center",
+    "high"
+  ],
+  "records": [
+    {
+      "trial_id": "13bc9263540743139a317c5acd260a09",
+      "pose_class": "fixed_red_cube_assumed_single_class",
+      "candidate": "low",
+      "reward": 1,
+      "evidence": "simulator_full_task_outcome"
+    }
+  ]
+}

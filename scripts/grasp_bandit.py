@@ -20,6 +20,17 @@ import numpy as np
 SCHEMA = "so101-grasp-bandit-beta-v1"
 
 
+def simulator_task_reward(selection, events, state, result):
+    """Return a completed task reward or None; privileged simulation only."""
+    if selection is None or result is None or type(result.get('task_success')) is not bool:
+        return None
+    if not any(e.get('state') == 'gripper_check' and e.get('reason') == 'after_lift' for e in events):
+        return None
+    if not result['task_success'] and state not in ('done', 'aborted'):
+        return None
+    return int(result['task_success'])
+
+
 def _name(value, what):
     if not isinstance(value, str) or not value.strip() or value.strip() != value:
         raise ValueError(f"{what} must be a nonempty trimmed string")
@@ -73,6 +84,8 @@ class GraspBandit:
         if type(record.get("reward")) is not int or record["reward"] not in (0, 1):
             raise ValueError("reward must be integer 0 or 1")
         _name(record.get("evidence"), "evidence")
+        if 'seed' in record and type(record['seed']) is not int:
+            raise ValueError('seed must be an integer')
 
     def posterior(self, pose_class, candidate):
         pose_class = _name(pose_class, "pose class")
@@ -95,7 +108,7 @@ class GraspBandit:
             scores[candidate] = {**state, "sample": float(self.rng.beta(state["alpha"], state["beta"]))}
         return sorted(candidates, key=lambda candidate: -scores[candidate]["sample"]), scores
 
-    def update(self, trial_id, pose_class, candidate, reward, *, verified=False, evidence=None):
+    def update(self, trial_id, pose_class, candidate, reward, *, verified=False, evidence=None, seed=None):
         """Return True only if a verified outcome was atomically recorded.
 
         Censored/unverified outcomes and frozen evaluation leave memory untouched.
@@ -113,6 +126,8 @@ class GraspBandit:
             return False
         record = {"trial_id": trial_id, "pose_class": pose_class, "candidate": candidate,
                   "reward": reward, "evidence": _name(evidence, "evidence")}
+        if seed is not None:
+            record['seed'] = seed
         self._validate_record(record)
         if any(r["trial_id"] == trial_id for r in self.records):
             raise ValueError("trial already recorded")

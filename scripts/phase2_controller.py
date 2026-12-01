@@ -9,7 +9,7 @@ from phase2_planner import check_pose, inspect_path, cone_directions
 class RecoveryController:
     """One recovery attempt after a suspected miss; no simulator object state input."""
 
-    def __init__(self, robot, fps=20, depth_gate=None, depth_view="top", retry_only=False, bandit=None, bandit_mode=None, experimental_cone_ik=False, grasp_candidate="center"):
+    def __init__(self, robot, fps=20, depth_gate=None, depth_view="top", retry_only=False, bandit=None, bandit_mode=None, experimental_cone_ik=False, grasp_candidate="center", grasp_selection="fixed", grasp_memory=None, grasp_seed=0):
         self.robot, self.fps = robot, fps
         self.state = "idle"
         self.reason = None
@@ -26,6 +26,50 @@ class RecoveryController:
         if grasp_candidate not in self.grasp_heights:
             raise ValueError("unknown cube grasp candidate")
         self.grasp_candidate = grasp_candidate
+        if grasp_selection not in ("fixed", "random", "bandit") or (grasp_selection == "bandit") != (grasp_memory is not None):
+            raise ValueError("invalid grasp selection configuration")
+        self.grasp_selection, self.grasp_memory = grasp_selection, grasp_memory
+        self.grasp_rng = np.random.default_rng(grasp_seed)
+        self.grasp_selection_record = None
+
+    def select_grasp(self):
+        """Plan all known-cube candidates before ranking; simulation only."""
+        from common.ik import solve_ik
+        from common.robot import ARM_JOINTS, SITE, DOWN
+        feasible = {}
+        for name, height in self.grasp_heights.items():
+            target = np.array([*self.xy, height])
+            # Match target(..., 'close', allow_cube_contact=True): try the
+            # downward solver and then its position-only orientation fallback.
+            for direction in (DOWN, None):
+                for seed in (self.robot.q_arm, self.robot.model.key_qpos[0, self.robot.arm_qadr].copy()):
+                    scratch = mujoco.MjData(self.robot.model)
+                    scratch.qpos[:] = self.robot.data.qpos
+                    scratch.qpos[self.robot.arm_qadr] = seed
+                    q, _ = solve_ik(self.robot.model, scratch, SITE, target, direction, ARM_JOINTS)
+                    check = check_pose(self.robot, q, target, min_direction_dot=.90 if direction is None else .98)
+                    if check['valid'] and inspect_path(self.robot, self.robot.q_arm, q, allow_cube_contact=True)['first_penetration'] is None:
+                        feasible[name] = (q.copy(), target, check)
+                        break
+                if name in feasible:
+                    break
+        if not feasible:
+            self.log('aborted', 'no feasible grasp candidate')
+            return
+        if self.grasp_selection == 'random':
+            name = str(self.grasp_rng.choice(list(feasible)))
+            scores = None
+        else:
+            ranking, scores = self.grasp_memory.rank('fixed_red_cube_assumed_single_class', list(feasible))
+            name = ranking[0]
+        q, target, check = feasible[name]
+        self.grasp_candidate = name
+        self.grasp_selection_record = {'candidate': name, 'feasible': list(feasible), 'mode': self.grasp_selection, 'scores': scores}
+        self.events.append({'state': 'grasp_selection', 'time_s': float(self.robot.data.time), **self.grasp_selection_record})
+        self.events.append({'state': 'grasp_candidate', 'time_s': float(self.robot.data.time), 'candidate': name,
+                            'target_xyz_m': target.tolist(), 'predicted_site_xyz_m': check['site_xyz_m'],
+                            'position_error_m': check['position_error_m'], 'downward_axis_dot': check['downward_axis_dot']})
+        self.move(q, 1.5, 'close', 1.2, allow_cube_contact=True)
 
     def log(self, state, reason=None):
         self.state, self.reason = state, reason
@@ -185,7 +229,10 @@ class RecoveryController:
                     self.log("aborted", "wrist depth or camera agreement check failed")
                     return robot.data.ctrl[:6].copy()
                 self.xy = wrist_xy
-            self.target([*self.xy, self.grasp_heights[self.grasp_candidate]], "close", 1.2, allow_cube_contact=True)
+            if self.grasp_selection == 'fixed':
+                self.target([*self.xy, self.grasp_heights[self.grasp_candidate]], "close", 1.2, allow_cube_contact=True)
+            else:
+                self.select_grasp()
         elif self.state == "close":
             self.log("closing")
             self.wait = round(1.0 * self.fps)

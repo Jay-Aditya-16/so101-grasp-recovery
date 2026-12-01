@@ -1,0 +1,33 @@
+[
+  {
+    "episode": 1,
+    "seed": 1080,
+    "scenario": "cube",
+    "start_xy": [
+      0.22912141298989108,
+      0.12434026513692797
+    ],
+    "checkpoint_sha256": "974eda64112cb6505fa45d06bc9f74c9f848cc0db4416b8eab86a7021140a142",
+    "horizon_s": 25.0,
+    "bandit_mode": null,
+    "sim_grasp_friction": null,
+    "sim_push_force": null,
+    "shadow_hold_verifier": false,
+    "frozen": false,
+    "experimental_cone_ik": true,
+    "grasp_candidate": "center",
+    "memory_sha256_before": null,
+    "memory_sha256_after": null,
+    "bilateral_gripper_contact": true,
+    "lifted_5cm": true,
+    "settled_placement": true,
+    "max_lift_m": 0.1534,
+    "task": "pick_place",
+    "task_success": true,
+    "capture_path": "datasets/local-rollouts/online-random-1080.npz",
+    "recovery_events": [],
+    "depth_checks": [],
+    "grasp_selection": "random",
+    "grasp_frozen": false
+  }
+]
