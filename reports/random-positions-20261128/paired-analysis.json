@@ -1,0 +1,28 @@
+{
+  "n": 20,
+  "paired_counts": {
+    "both_success": 1,
+    "baseline_only": 0,
+    "recovery_only": 17,
+    "both_fail": 2
+  },
+  "baseline": {
+    "successes": 1,
+    "rate": 0.05,
+    "wilson_95": [
+      0.008881448800795402,
+      0.23613119344674205
+    ]
+  },
+  "recovery": {
+    "successes": 18,
+    "rate": 0.9,
+    "wilson_95": [
+      0.6989663547715128,
+      0.9721335187862319
+    ]
+  },
+  "difference_percentage_points": 85.0,
+  "mcnemar_exact_two_sided_p": 1.52587890625e-05,
+  "scope": "Exploratory matched simulator trials; order not randomized. Does not isolate memory or establish external validity."
+}

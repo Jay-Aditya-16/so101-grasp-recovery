@@ -21,3 +21,11 @@ def test_lift_proxy_and_censoring():
 def test_rejects_misalignment():
     with pytest.raises(ValueError, match='misaligned'):
         extract({}, [0,1], np.zeros((2,3)), [])
+
+
+def test_contact_after_lift_check_does_not_count():
+    t = np.array([0., 1., 2., 3.])
+    xyz = np.array([[0,0,.03], [0,0,.03], [0,0,.09], [0,0,.09]])
+    meta = {'recovery_events': [{'state': 'closing', 'time_s': 1.},
+                                {'state': 'gripper_check', 'reason': 'after_lift', 'time_s': 2.}]}
+    assert extract(meta, t, xyz, [False, False, True])['label'] == 0
