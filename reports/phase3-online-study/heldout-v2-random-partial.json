@@ -1,0 +1,1762 @@
+[
+  {
+    "episode": 1,
+    "seed": 1200,
+    "scenario": "cube",
+    "start_xy": [
+      0.19116400759021007,
+      -0.12371945630335544
+    ],
+    "checkpoint_sha256": "974eda64112cb6505fa45d06bc9f74c9f848cc0db4416b8eab86a7021140a142",
+    "horizon_s": 25.0,
+    "bandit_mode": null,
+    "sim_grasp_friction": null,
+    "sim_push_force": null,
+    "shadow_hold_verifier": false,
+    "frozen": false,
+    "experimental_cone_ik": true,
+    "grasp_candidate": "high",
+    "memory_sha256_before": null,
+    "memory_sha256_after": null,
+    "bilateral_gripper_contact": true,
+    "lifted_5cm": true,
+    "settled_placement": false,
+    "max_lift_m": 0.091,
+    "task": "pick_place",
+    "task_success": false,
+    "capture_path": "datasets/local-rollouts/phase3-heldout-v2/rollout-seed1200-episode1-71a0f671f28440cbbe2fc3a6e70aced8.npz",
+    "recovery_events": [
+      {
+        "state": "trigger",
+        "time_s": 4.699999999999704,
+        "reason": "unknown_stationary_cube"
+      },
+      {
+        "state": "moving",
+        "time_s": 4.699999999999704,
+        "reason": "observe"
+      },
+      {
+        "state": "observe",
+        "time_s": 8.649999999999558,
+        "reason": null
+      },
+      {
+        "state": "open",
+        "time_s": 8.699999999999575,
+        "reason": "observed cube at [0.18911130530525136, -0.12183334772628214]"
+      },
+      {
+        "state": "moving",
+        "time_s": 9.399999999999809,
+        "reason": "descend"
+      },
+      {
+        "state": "descend",
+        "time_s": 10.90000000000031,
+        "reason": null
+      },
+      {
+        "state": "grasp_selection",
+        "time_s": 10.950000000000326,
+        "candidate": "high",
+        "feasible": [
+          "low",
+          "center",
+          "high"
+        ],
+        "mode": "random",
+        "scores": null
+      },
+      {
+        "state": "grasp_candidate",
+        "time_s": 10.950000000000326,
+        "candidate": "high",
+        "target_xyz_m": [
+          0.18911130530525136,
+          -0.12183334772628214,
+          0.025
+        ],
+        "predicted_site_xyz_m": [
+          0.1890301794804058,
+          -0.12178309719440293,
+          0.02543564761904578
+        ],
+        "position_error_m": 0.0004459768641883477,
+        "downward_axis_dot": 0.9999999722022386
+      },
+      {
+        "state": "moving",
+        "time_s": 10.950000000000326,
+        "reason": "close"
+      },
+      {
+        "state": "close",
+        "time_s": 12.450000000000827,
+        "reason": null
+      },
+      {
+        "state": "closing",
+        "time_s": 12.500000000000844,
+        "reason": null
+      },
+      {
+        "state": "gripper_check",
+        "time_s": 13.500000000001178,
+        "reason": "after_closure",
+        "measured_rad": 0.14198778451387872,
+        "plausible": true
+      },
+      {
+        "state": "moving",
+        "time_s": 13.500000000001178,
+        "reason": "transport"
+      },
+      {
+        "state": "transport",
+        "time_s": 15.000000000001679,
+        "reason": null
+      },
+      {
+        "state": "gripper_check",
+        "time_s": 15.050000000001695,
+        "reason": "after_lift",
+        "measured_rad": 0.14237608576407698,
+        "plausible": true
+      },
+      {
+        "state": "box_target",
+        "time_s": 15.050000000001695,
+        "xy_m": [
+          0.05,
+          0.22
+        ]
+      },
+      {
+        "state": "moving",
+        "time_s": 15.050000000001695,
+        "reason": "place"
+      },
+      {
+        "state": "place",
+        "time_s": 16.550000000001706,
+        "reason": null
+      },
+      {
+        "state": "gripper_check",
+        "time_s": 16.60000000000168,
+        "reason": "after_transport",
+        "measured_rad": 0.12981924265940062,
+        "plausible": true
+      },
+      {
+        "state": "moving",
+        "time_s": 16.60000000000168,
+        "reason": "release"
+      },
+      {
+        "state": "release",
+        "time_s": 18.100000000000847,
+        "reason": null
+      },
+      {
+        "state": "releasing",
+        "time_s": 18.15000000000082,
+        "reason": null
+      },
+      {
+        "state": "done",
+        "time_s": 19.150000000000265,
+        "reason": null
+      }
+    ],
+    "depth_checks": [],
+    "grasp_selection": "random",
+    "grasp_frozen": false,
+    "grasp_memory_sha256_before": null,
+    "grasp_memory_sha256_after": null
+  },
+  {
+    "episode": 2,
+    "seed": 1200,
+    "scenario": "cube",
+    "start_xy": [
+      0.21540363844235547,
+      -0.10206403183692346
+    ],
+    "checkpoint_sha256": "974eda64112cb6505fa45d06bc9f74c9f848cc0db4416b8eab86a7021140a142",
+    "horizon_s": 25.0,
+    "bandit_mode": null,
+    "sim_grasp_friction": null,
+    "sim_push_force": null,
+    "shadow_hold_verifier": false,
+    "frozen": false,
+    "experimental_cone_ik": true,
+    "grasp_candidate": "high",
+    "memory_sha256_before": null,
+    "memory_sha256_after": null,
+    "bilateral_gripper_contact": true,
+    "lifted_5cm": true,
+    "settled_placement": true,
+    "max_lift_m": 0.0902,
+    "task": "pick_place",
+    "task_success": true,
+    "capture_path": "datasets/local-rollouts/phase3-heldout-v2/rollout-seed1200-episode2-a6174a366f0a4aa6b388d0c0b82a4073.npz",
+    "recovery_events": [
+      {
+        "state": "trigger",
+        "time_s": 4.699999999999704,
+        "reason": "unknown_stationary_cube"
+      },
+      {
+        "state": "moving",
+        "time_s": 4.699999999999704,
+        "reason": "observe"
+      },
+      {
+        "state": "observe",
+        "time_s": 8.649999999999558,
+        "reason": null
+      },
+      {
+        "state": "open",
+        "time_s": 8.699999999999575,
+        "reason": "observed cube at [0.21328935179280348, -0.09967013844602601]"
+      },
+      {
+        "state": "moving",
+        "time_s": 9.399999999999809,
+        "reason": "descend"
+      },
+      {
+        "state": "descend",
+        "time_s": 10.90000000000031,
+        "reason": null
+      },
+      {
+        "state": "grasp_selection",
+        "time_s": 10.950000000000326,
+        "candidate": "high",
+        "feasible": [
+          "low",
+          "center",
+          "high"
+        ],
+        "mode": "random",
+        "scores": null
+      },
+      {
+        "state": "grasp_candidate",
+        "time_s": 10.950000000000326,
+        "candidate": "high",
+        "target_xyz_m": [
+          0.21328935179280348,
+          -0.09967013844602601,
+          0.025
+        ],
+        "predicted_site_xyz_m": [
+          0.21312429110948022,
+          -0.09959340765888712,
+          0.025860858289656036
+        ],
+        "position_error_m": 0.0008798918329792624,
+        "downward_axis_dot": 0.9999998876510867
+      },
+      {
+        "state": "moving",
+        "time_s": 10.950000000000326,
+        "reason": "close"
+      },
+      {
+        "state": "close",
+        "time_s": 12.450000000000827,
+        "reason": null
+      },
+      {
+        "state": "closing",
+        "time_s": 12.500000000000844,
+        "reason": null
+      },
+      {
+        "state": "gripper_check",
+        "time_s": 13.500000000001178,
+        "reason": "after_closure",
+        "measured_rad": 0.14173381396681722,
+        "plausible": true
+      },
+      {
+        "state": "moving",
+        "time_s": 13.500000000001178,
+        "reason": "transport"
+      },
+      {
+        "state": "transport",
+        "time_s": 15.000000000001679,
+        "reason": null
+      },
+      {
+        "state": "gripper_check",
+        "time_s": 15.050000000001695,
+        "reason": "after_lift",
+        "measured_rad": 0.14196648059207495,
+        "plausible": true
+      },
+      {
+        "state": "box_target",
+        "time_s": 15.050000000001695,
+        "xy_m": [
+          0.05,
+          0.22
+        ]
+      },
+      {
+        "state": "moving",
+        "time_s": 15.050000000001695,
+        "reason": "place"
+      },
+      {
+        "state": "place",
+        "time_s": 16.550000000001706,
+        "reason": null
+      },
+      {
+        "state": "gripper_check",
+        "time_s": 16.60000000000168,
+        "reason": "after_transport",
+        "measured_rad": 0.13113123097014268,
+        "plausible": true
+      },
+      {
+        "state": "moving",
+        "time_s": 16.60000000000168,
+        "reason": "release"
+      }
+    ],
+    "depth_checks": [],
+    "grasp_selection": "random",
+    "grasp_frozen": false,
+    "grasp_memory_sha256_before": null,
+    "grasp_memory_sha256_after": null
+  },
+  {
+    "episode": 3,
+    "seed": 1200,
+    "scenario": "cube",
+    "start_xy": [
+      0.19860471603412477,
+      -0.039213100378921215
+    ],
+    "checkpoint_sha256": "974eda64112cb6505fa45d06bc9f74c9f848cc0db4416b8eab86a7021140a142",
+    "horizon_s": 25.0,
+    "bandit_mode": null,
+    "sim_grasp_friction": null,
+    "sim_push_force": null,
+    "shadow_hold_verifier": false,
+    "frozen": false,
+    "experimental_cone_ik": true,
+    "grasp_candidate": "high",
+    "memory_sha256_before": null,
+    "memory_sha256_after": null,
+    "bilateral_gripper_contact": true,
+    "lifted_5cm": true,
+    "settled_placement": true,
+    "max_lift_m": 0.0902,
+    "task": "pick_place",
+    "task_success": true,
+    "capture_path": "datasets/local-rollouts/phase3-heldout-v2/rollout-seed1200-episode3-a8d9888d885f436e94b538c8262973cf.npz",
+    "recovery_events": [
+      {
+        "state": "moving",
+        "time_s": 4.0999999999997705,
+        "reason": "observe"
+      },
+      {
+        "state": "observe",
+        "time_s": 8.049999999999358,
+        "reason": null
+      },
+      {
+        "state": "open",
+        "time_s": 8.099999999999374,
+        "reason": "observed cube at [0.19734212964143932, -0.03721018501984971]"
+      },
+      {
+        "state": "moving",
+        "time_s": 8.799999999999608,
+        "reason": "descend"
+      },
+      {
+        "state": "descend",
+        "time_s": 10.300000000000109,
+        "reason": null
+      },
+      {
+        "state": "grasp_selection",
+        "time_s": 10.350000000000126,
+        "candidate": "high",
+        "feasible": [
+          "low",
+          "center",
+          "high"
+        ],
+        "mode": "random",
+        "scores": null
+      },
+      {
+        "state": "grasp_candidate",
+        "time_s": 10.350000000000126,
+        "candidate": "high",
+        "target_xyz_m": [
+          0.19734212964143932,
+          -0.03721018501984971,
+          0.025
+        ],
+        "predicted_site_xyz_m": [
+          0.19713725373196003,
+          -0.037157652628424555,
+          0.025892448121877368
+        ],
+        "position_error_m": 0.0009171681637934512,
+        "downward_axis_dot": 0.9999999353873144
+      },
+      {
+        "state": "moving",
+        "time_s": 10.350000000000126,
+        "reason": "close"
+      },
+      {
+        "state": "close",
+        "time_s": 11.850000000000627,
+        "reason": null
+      },
+      {
+        "state": "closing",
+        "time_s": 11.900000000000643,
+        "reason": null
+      },
+      {
+        "state": "gripper_check",
+        "time_s": 12.900000000000977,
+        "reason": "after_closure",
+        "measured_rad": 0.1418190179854953,
+        "plausible": true
+      },
+      {
+        "state": "moving",
+        "time_s": 12.900000000000977,
+        "reason": "transport"
+      },
+      {
+        "state": "transport",
+        "time_s": 14.400000000001478,
+        "reason": null
+      },
+      {
+        "state": "gripper_check",
+        "time_s": 14.450000000001495,
+        "reason": "after_lift",
+        "measured_rad": 0.14187360870382235,
+        "plausible": true
+      },
+      {
+        "state": "box_target",
+        "time_s": 14.450000000001495,
+        "xy_m": [
+          0.05,
+          0.22
+        ]
+      },
+      {
+        "state": "moving",
+        "time_s": 14.450000000001495,
+        "reason": "place"
+      },
+      {
+        "state": "place",
+        "time_s": 15.950000000001996,
+        "reason": null
+      },
+      {
+        "state": "gripper_check",
+        "time_s": 16.00000000000201,
+        "reason": "after_transport",
+        "measured_rad": 0.11155316315892162,
+        "plausible": true
+      },
+      {
+        "state": "moving",
+        "time_s": 16.00000000000201,
+        "reason": "release"
+      }
+    ],
+    "depth_checks": [],
+    "grasp_selection": "random",
+    "grasp_frozen": false,
+    "grasp_memory_sha256_before": null,
+    "grasp_memory_sha256_after": null
+  },
+  {
+    "episode": 4,
+    "seed": 1200,
+    "scenario": "cube",
+    "start_xy": [
+      0.19677352962118613,
+      0.04094221337688514
+    ],
+    "checkpoint_sha256": "974eda64112cb6505fa45d06bc9f74c9f848cc0db4416b8eab86a7021140a142",
+    "horizon_s": 25.0,
+    "bandit_mode": null,
+    "sim_grasp_friction": null,
+    "sim_push_force": null,
+    "shadow_hold_verifier": false,
+    "frozen": false,
+    "experimental_cone_ik": true,
+    "grasp_candidate": "high",
+    "memory_sha256_before": null,
+    "memory_sha256_after": null,
+    "bilateral_gripper_contact": true,
+    "lifted_5cm": true,
+    "settled_placement": true,
+    "max_lift_m": 0.09,
+    "task": "pick_place",
+    "task_success": true,
+    "capture_path": "datasets/local-rollouts/phase3-heldout-v2/rollout-seed1200-episode4-31d80d974eee4268a9c002a4ca134430.npz",
+    "recovery_events": [
+      {
+        "state": "moving",
+        "time_s": 4.0999999999997705,
+        "reason": "observe"
+      },
+      {
+        "state": "observe",
+        "time_s": 8.049999999999358,
+        "reason": null
+      },
+      {
+        "state": "open",
+        "time_s": 8.099999999999374,
+        "reason": "observed cube at [0.19468425928287864, 0.0425259257369711]"
+      },
+      {
+        "state": "moving",
+        "time_s": 8.799999999999608,
+        "reason": "descend"
+      },
+      {
+        "state": "descend",
+        "time_s": 10.300000000000109,
+        "reason": null
+      },
+      {
+        "state": "grasp_selection",
+        "time_s": 10.350000000000126,
+        "candidate": "high",
+        "feasible": [
+          "low",
+          "center",
+          "high"
+        ],
+        "mode": "random",
+        "scores": null
+      },
+      {
+        "state": "grasp_candidate",
+        "time_s": 10.350000000000126,
+        "candidate": "high",
+        "target_xyz_m": [
+          0.19468425928287864,
+          0.0425259257369711,
+          0.025
+        ],
+        "predicted_site_xyz_m": [
+          0.19448227387776076,
+          0.04246147521285163,
+          0.025893588404523854
+        ],
+        "position_error_m": 0.0009183965432422912,
+        "downward_axis_dot": 0.9999999351591067
+      },
+      {
+        "state": "moving",
+        "time_s": 10.350000000000126,
+        "reason": "close"
+      },
+      {
+        "state": "close",
+        "time_s": 11.850000000000627,
+        "reason": null
+      },
+      {
+        "state": "closing",
+        "time_s": 11.900000000000643,
+        "reason": null
+      },
+      {
+        "state": "gripper_check",
+        "time_s": 12.900000000000977,
+        "reason": "after_closure",
+        "measured_rad": 0.14401508793348408,
+        "plausible": true
+      },
+      {
+        "state": "moving",
+        "time_s": 12.900000000000977,
+        "reason": "transport"
+      },
+      {
+        "state": "transport",
+        "time_s": 14.400000000001478,
+        "reason": null
+      },
+      {
+        "state": "gripper_check",
+        "time_s": 14.450000000001495,
+        "reason": "after_lift",
+        "measured_rad": 0.14189833571516777,
+        "plausible": true
+      },
+      {
+        "state": "box_target",
+        "time_s": 14.450000000001495,
+        "xy_m": [
+          0.05,
+          0.22
+        ]
+      },
+      {
+        "state": "moving",
+        "time_s": 14.450000000001495,
+        "reason": "place"
+      },
+      {
+        "state": "place",
+        "time_s": 15.950000000001996,
+        "reason": null
+      },
+      {
+        "state": "gripper_check",
+        "time_s": 16.00000000000201,
+        "reason": "after_transport",
+        "measured_rad": 0.14401832521202618,
+        "plausible": true
+      },
+      {
+        "state": "moving",
+        "time_s": 16.00000000000201,
+        "reason": "release"
+      },
+      {
+        "state": "release",
+        "time_s": 17.50000000000118,
+        "reason": null
+      },
+      {
+        "state": "releasing",
+        "time_s": 17.550000000001152,
+        "reason": null
+      }
+    ],
+    "depth_checks": [],
+    "grasp_selection": "random",
+    "grasp_frozen": false,
+    "grasp_memory_sha256_before": null,
+    "grasp_memory_sha256_after": null
+  },
+  {
+    "episode": 5,
+    "seed": 1200,
+    "scenario": "cube",
+    "start_xy": [
+      0.1963467630835326,
+      0.1510684801172339
+    ],
+    "checkpoint_sha256": "974eda64112cb6505fa45d06bc9f74c9f848cc0db4416b8eab86a7021140a142",
+    "horizon_s": 25.0,
+    "bandit_mode": null,
+    "sim_grasp_friction": null,
+    "sim_push_force": null,
+    "shadow_hold_verifier": false,
+    "frozen": false,
+    "experimental_cone_ik": true,
+    "grasp_candidate": "center",
+    "memory_sha256_before": null,
+    "memory_sha256_after": null,
+    "bilateral_gripper_contact": true,
+    "lifted_5cm": true,
+    "settled_placement": false,
+    "max_lift_m": 0.1061,
+    "task": "pick_place",
+    "task_success": false,
+    "capture_path": "datasets/local-rollouts/phase3-heldout-v2/rollout-seed1200-episode5-c583b710d2e54dbc91144b6a2f0870aa.npz",
+    "recovery_events": [],
+    "depth_checks": [],
+    "grasp_selection": "random",
+    "grasp_frozen": false,
+    "grasp_memory_sha256_before": null,
+    "grasp_memory_sha256_after": null
+  },
+  {
+    "episode": 6,
+    "seed": 1200,
+    "scenario": "cube",
+    "start_xy": [
+      0.18717280697083474,
+      -0.018915026426380026
+    ],
+    "checkpoint_sha256": "974eda64112cb6505fa45d06bc9f74c9f848cc0db4416b8eab86a7021140a142",
+    "horizon_s": 25.0,
+    "bandit_mode": null,
+    "sim_grasp_friction": null,
+    "sim_push_force": null,
+    "shadow_hold_verifier": false,
+    "frozen": false,
+    "experimental_cone_ik": true,
+    "grasp_candidate": "low",
+    "memory_sha256_before": null,
+    "memory_sha256_after": null,
+    "bilateral_gripper_contact": true,
+    "lifted_5cm": true,
+    "settled_placement": true,
+    "max_lift_m": 0.1021,
+    "task": "pick_place",
+    "task_success": true,
+    "capture_path": "datasets/local-rollouts/phase3-heldout-v2/rollout-seed1200-episode6-9c856a6f6ec84df08576adc03ec83d36.npz",
+    "recovery_events": [
+      {
+        "state": "moving",
+        "time_s": 4.0999999999997705,
+        "reason": "observe"
+      },
+      {
+        "state": "observe",
+        "time_s": 8.049999999999358,
+        "reason": null
+      },
+      {
+        "state": "open",
+        "time_s": 8.099999999999374,
+        "reason": "observed cube at [0.1865999036089232, -0.01849434791165148]"
+      },
+      {
+        "state": "moving",
+        "time_s": 8.799999999999608,
+        "reason": "descend"
+      },
+      {
+        "state": "descend",
+        "time_s": 10.300000000000109,
+        "reason": null
+      },
+      {
+        "state": "grasp_selection",
+        "time_s": 10.350000000000126,
+        "candidate": "low",
+        "feasible": [
+          "low",
+          "center",
+          "high"
+        ],
+        "mode": "random",
+        "scores": null
+      },
+      {
+        "state": "grasp_candidate",
+        "time_s": 10.350000000000126,
+        "candidate": "low",
+        "target_xyz_m": [
+          0.1865999036089232,
+          -0.01849434791165148,
+          0.015
+        ],
+        "predicted_site_xyz_m": [
+          0.18644406361132554,
+          -0.01847423152973209,
+          0.015545745456761989
+        ],
+        "position_error_m": 0.0005679162590110612,
+        "downward_axis_dot": 0.999999987799478
+      },
+      {
+        "state": "moving",
+        "time_s": 10.350000000000126,
+        "reason": "close"
+      },
+      {
+        "state": "close",
+        "time_s": 11.850000000000627,
+        "reason": null
+      },
+      {
+        "state": "closing",
+        "time_s": 11.900000000000643,
+        "reason": null
+      },
+      {
+        "state": "gripper_check",
+        "time_s": 12.900000000000977,
+        "reason": "after_closure",
+        "measured_rad": 0.14739033800317228,
+        "plausible": true
+      },
+      {
+        "state": "moving",
+        "time_s": 12.900000000000977,
+        "reason": "transport"
+      },
+      {
+        "state": "transport",
+        "time_s": 14.400000000001478,
+        "reason": null
+      },
+      {
+        "state": "gripper_check",
+        "time_s": 14.450000000001495,
+        "reason": "after_lift",
+        "measured_rad": 0.14656432239603637,
+        "plausible": true
+      },
+      {
+        "state": "box_target",
+        "time_s": 14.450000000001495,
+        "xy_m": [
+          0.05,
+          0.22
+        ]
+      },
+      {
+        "state": "moving",
+        "time_s": 14.450000000001495,
+        "reason": "place"
+      },
+      {
+        "state": "place",
+        "time_s": 15.950000000001996,
+        "reason": null
+      },
+      {
+        "state": "gripper_check",
+        "time_s": 16.00000000000201,
+        "reason": "after_transport",
+        "measured_rad": 0.1464303834010046,
+        "plausible": true
+      },
+      {
+        "state": "moving",
+        "time_s": 16.00000000000201,
+        "reason": "release"
+      },
+      {
+        "state": "release",
+        "time_s": 17.50000000000118,
+        "reason": null
+      },
+      {
+        "state": "releasing",
+        "time_s": 17.550000000001152,
+        "reason": null
+      }
+    ],
+    "depth_checks": [],
+    "grasp_selection": "random",
+    "grasp_frozen": false,
+    "grasp_memory_sha256_before": null,
+    "grasp_memory_sha256_after": null
+  },
+  {
+    "episode": 7,
+    "seed": 1200,
+    "scenario": "cube",
+    "start_xy": [
+      0.2225899240516138,
+      0.13209317576409646
+    ],
+    "checkpoint_sha256": "974eda64112cb6505fa45d06bc9f74c9f848cc0db4416b8eab86a7021140a142",
+    "horizon_s": 25.0,
+    "bandit_mode": null,
+    "sim_grasp_friction": null,
+    "sim_push_force": null,
+    "shadow_hold_verifier": false,
+    "frozen": false,
+    "experimental_cone_ik": true,
+    "grasp_candidate": "center",
+    "memory_sha256_before": null,
+    "memory_sha256_after": null,
+    "bilateral_gripper_contact": true,
+    "lifted_5cm": false,
+    "settled_placement": false,
+    "max_lift_m": 0.0364,
+    "task": "pick_place",
+    "task_success": false,
+    "capture_path": "datasets/local-rollouts/phase3-heldout-v2/rollout-seed1200-episode7-e7a4a5545a72474f8e2e890604536537.npz",
+    "recovery_events": [
+      {
+        "state": "trigger",
+        "time_s": 5.399999999999627,
+        "reason": "unknown_empty_gripper"
+      },
+      {
+        "state": "moving",
+        "time_s": 5.399999999999627,
+        "reason": "observe"
+      },
+      {
+        "state": "observe",
+        "time_s": 9.349999999999792,
+        "reason": null
+      },
+      {
+        "state": "open",
+        "time_s": 9.399999999999809,
+        "reason": "observed cube at [0.2133681035071312, 0.1744153593073273]"
+      },
+      {
+        "state": "aborted",
+        "time_s": 10.100000000000042,
+        "reason": "no IK solution with validated pose and sampled path: [{'valid': False, 'in_joint_limits': True, 'position_error_m': 0.02597926667753541, 'downward_axis_dot': 0.9864286004035926, 'site_xyz_m': [0.2306754574414843, 0.1930080992985957, 0.08544865272435519]}, {'valid': False, 'in_joint_limits': True, 'position_error_m': 0.025977843531991496, 'downward_axis_dot': 0.9864301146575873, 'site_xyz_m': [0.23067458236481128, 0.19300704269002417, 0.0854482522994863]}]"
+      }
+    ],
+    "depth_checks": [],
+    "grasp_selection": "random",
+    "grasp_frozen": false,
+    "grasp_memory_sha256_before": null,
+    "grasp_memory_sha256_after": null
+  },
+  {
+    "episode": 8,
+    "seed": 1200,
+    "scenario": "cube",
+    "start_xy": [
+      0.18174553006782512,
+      0.06629278087169913
+    ],
+    "checkpoint_sha256": "974eda64112cb6505fa45d06bc9f74c9f848cc0db4416b8eab86a7021140a142",
+    "horizon_s": 25.0,
+    "bandit_mode": null,
+    "sim_grasp_friction": null,
+    "sim_push_force": null,
+    "shadow_hold_verifier": false,
+    "frozen": false,
+    "experimental_cone_ik": true,
+    "grasp_candidate": "center",
+    "memory_sha256_before": null,
+    "memory_sha256_after": null,
+    "bilateral_gripper_contact": true,
+    "lifted_5cm": true,
+    "settled_placement": true,
+    "max_lift_m": 0.0969,
+    "task": "pick_place",
+    "task_success": true,
+    "capture_path": "datasets/local-rollouts/phase3-heldout-v2/rollout-seed1200-episode8-3e37c3c38d9b4f40a1de11af65d50040.npz",
+    "recovery_events": [
+      {
+        "state": "trigger",
+        "time_s": 4.699999999999704,
+        "reason": "unknown_stationary_cube"
+      },
+      {
+        "state": "moving",
+        "time_s": 4.699999999999704,
+        "reason": "observe"
+      },
+      {
+        "state": "observe",
+        "time_s": 8.649999999999558,
+        "reason": null
+      },
+      {
+        "state": "open",
+        "time_s": 8.699999999999575,
+        "reason": "observed cube at [0.18139490749007514, 0.06644675896401735]"
+      },
+      {
+        "state": "moving",
+        "time_s": 9.399999999999809,
+        "reason": "descend"
+      },
+      {
+        "state": "descend",
+        "time_s": 10.90000000000031,
+        "reason": null
+      },
+      {
+        "state": "grasp_selection",
+        "time_s": 10.950000000000326,
+        "candidate": "center",
+        "feasible": [
+          "low",
+          "center",
+          "high"
+        ],
+        "mode": "random",
+        "scores": null
+      },
+      {
+        "state": "grasp_candidate",
+        "time_s": 10.950000000000326,
+        "candidate": "center",
+        "target_xyz_m": [
+          0.18139490749007514,
+          0.06644675896401735,
+          0.02
+        ],
+        "predicted_site_xyz_m": [
+          0.1812784444805716,
+          0.06639202385750978,
+          0.020498012754900014
+        ],
+        "position_error_m": 0.000514369777990619,
+        "downward_axis_dot": 0.9999999846064915
+      },
+      {
+        "state": "moving",
+        "time_s": 10.950000000000326,
+        "reason": "close"
+      },
+      {
+        "state": "close",
+        "time_s": 12.450000000000827,
+        "reason": null
+      },
+      {
+        "state": "closing",
+        "time_s": 12.500000000000844,
+        "reason": null
+      },
+      {
+        "state": "gripper_check",
+        "time_s": 13.500000000001178,
+        "reason": "after_closure",
+        "measured_rad": 0.14964664739197095,
+        "plausible": true
+      },
+      {
+        "state": "moving",
+        "time_s": 13.500000000001178,
+        "reason": "transport"
+      },
+      {
+        "state": "transport",
+        "time_s": 15.000000000001679,
+        "reason": null
+      },
+      {
+        "state": "gripper_check",
+        "time_s": 15.050000000001695,
+        "reason": "after_lift",
+        "measured_rad": 0.14760077644121888,
+        "plausible": true
+      },
+      {
+        "state": "box_target",
+        "time_s": 15.050000000001695,
+        "xy_m": [
+          0.05,
+          0.22
+        ]
+      },
+      {
+        "state": "moving",
+        "time_s": 15.050000000001695,
+        "reason": "place"
+      },
+      {
+        "state": "place",
+        "time_s": 16.550000000001706,
+        "reason": null
+      },
+      {
+        "state": "gripper_check",
+        "time_s": 16.60000000000168,
+        "reason": "after_transport",
+        "measured_rad": 0.14717917207227424,
+        "plausible": true
+      },
+      {
+        "state": "moving",
+        "time_s": 16.60000000000168,
+        "reason": "release"
+      },
+      {
+        "state": "release",
+        "time_s": 18.100000000000847,
+        "reason": null
+      },
+      {
+        "state": "releasing",
+        "time_s": 18.15000000000082,
+        "reason": null
+      }
+    ],
+    "depth_checks": [],
+    "grasp_selection": "random",
+    "grasp_frozen": false,
+    "grasp_memory_sha256_before": null,
+    "grasp_memory_sha256_after": null
+  },
+  {
+    "episode": 9,
+    "seed": 1200,
+    "scenario": "cube",
+    "start_xy": [
+      0.22453976514930934,
+      -0.10139920932334502
+    ],
+    "checkpoint_sha256": "974eda64112cb6505fa45d06bc9f74c9f848cc0db4416b8eab86a7021140a142",
+    "horizon_s": 25.0,
+    "bandit_mode": null,
+    "sim_grasp_friction": null,
+    "sim_push_force": null,
+    "shadow_hold_verifier": false,
+    "frozen": false,
+    "experimental_cone_ik": true,
+    "grasp_candidate": "high",
+    "memory_sha256_before": null,
+    "memory_sha256_after": null,
+    "bilateral_gripper_contact": true,
+    "lifted_5cm": true,
+    "settled_placement": true,
+    "max_lift_m": 0.0904,
+    "task": "pick_place",
+    "task_success": true,
+    "capture_path": "datasets/local-rollouts/phase3-heldout-v2/rollout-seed1200-episode9-21d8b32376f94fe5a9d7d643dea2cb65.npz",
+    "recovery_events": [
+      {
+        "state": "moving",
+        "time_s": 5.049999999999666,
+        "reason": "observe"
+      },
+      {
+        "state": "observe",
+        "time_s": 8.999999999999675,
+        "reason": null
+      },
+      {
+        "state": "open",
+        "time_s": 9.049999999999692,
+        "reason": "observed cube at [0.2237323317831767, -0.09834120326674567]"
+      },
+      {
+        "state": "moving",
+        "time_s": 9.749999999999925,
+        "reason": "descend"
+      },
+      {
+        "state": "descend",
+        "time_s": 11.250000000000426,
+        "reason": null
+      },
+      {
+        "state": "grasp_selection",
+        "time_s": 11.300000000000443,
+        "candidate": "high",
+        "feasible": [
+          "low",
+          "center",
+          "high"
+        ],
+        "mode": "random",
+        "scores": null
+      },
+      {
+        "state": "grasp_candidate",
+        "time_s": 11.300000000000443,
+        "candidate": "high",
+        "target_xyz_m": [
+          0.2237323317831767,
+          -0.09834120326674567,
+          0.025
+        ],
+        "predicted_site_xyz_m": [
+          0.22358087872667745,
+          -0.09825126675326877,
+          0.025852902541331754
+        ],
+        "position_error_m": 0.0008709014581394995,
+        "downward_axis_dot": 0.9999998859461499
+      },
+      {
+        "state": "moving",
+        "time_s": 11.300000000000443,
+        "reason": "close"
+      },
+      {
+        "state": "close",
+        "time_s": 12.800000000000944,
+        "reason": null
+      },
+      {
+        "state": "closing",
+        "time_s": 12.85000000000096,
+        "reason": null
+      },
+      {
+        "state": "gripper_check",
+        "time_s": 13.850000000001295,
+        "reason": "after_closure",
+        "measured_rad": 0.1413455718628509,
+        "plausible": true
+      },
+      {
+        "state": "moving",
+        "time_s": 13.850000000001295,
+        "reason": "transport"
+      },
+      {
+        "state": "transport",
+        "time_s": 15.350000000001796,
+        "reason": null
+      },
+      {
+        "state": "gripper_check",
+        "time_s": 15.400000000001812,
+        "reason": "after_lift",
+        "measured_rad": 0.1420870094866283,
+        "plausible": true
+      },
+      {
+        "state": "box_target",
+        "time_s": 15.400000000001812,
+        "xy_m": [
+          0.05,
+          0.22
+        ]
+      },
+      {
+        "state": "moving",
+        "time_s": 15.400000000001812,
+        "reason": "place"
+      },
+      {
+        "state": "place",
+        "time_s": 16.900000000001512,
+        "reason": null
+      },
+      {
+        "state": "gripper_check",
+        "time_s": 16.950000000001484,
+        "reason": "after_transport",
+        "measured_rad": 0.13148418861625857,
+        "plausible": true
+      },
+      {
+        "state": "moving",
+        "time_s": 16.950000000001484,
+        "reason": "release"
+      }
+    ],
+    "depth_checks": [],
+    "grasp_selection": "random",
+    "grasp_frozen": false,
+    "grasp_memory_sha256_before": null,
+    "grasp_memory_sha256_after": null
+  },
+  {
+    "episode": 10,
+    "seed": 1200,
+    "scenario": "cube",
+    "start_xy": [
+      0.24583669098876673,
+      0.030614424464629964
+    ],
+    "checkpoint_sha256": "974eda64112cb6505fa45d06bc9f74c9f848cc0db4416b8eab86a7021140a142",
+    "horizon_s": 25.0,
+    "bandit_mode": null,
+    "sim_grasp_friction": null,
+    "sim_push_force": null,
+    "shadow_hold_verifier": false,
+    "frozen": false,
+    "experimental_cone_ik": true,
+    "grasp_candidate": "center",
+    "memory_sha256_before": null,
+    "memory_sha256_after": null,
+    "bilateral_gripper_contact": true,
+    "lifted_5cm": true,
+    "settled_placement": true,
+    "max_lift_m": 0.0958,
+    "task": "pick_place",
+    "task_success": true,
+    "capture_path": "datasets/local-rollouts/phase3-heldout-v2/rollout-seed1200-episode10-83145fd4bee747bc9c2877598b34dda1.npz",
+    "recovery_events": [
+      {
+        "state": "moving",
+        "time_s": 4.049999999999776,
+        "reason": "observe"
+      },
+      {
+        "state": "observe",
+        "time_s": 7.999999999999341,
+        "reason": null
+      },
+      {
+        "state": "open",
+        "time_s": 8.049999999999358,
+        "reason": "observed cube at [0.24385486091625147, 0.03189444430272832]"
+      },
+      {
+        "state": "moving",
+        "time_s": 8.749999999999591,
+        "reason": "descend"
+      },
+      {
+        "state": "descend",
+        "time_s": 10.250000000000092,
+        "reason": null
+      },
+      {
+        "state": "grasp_selection",
+        "time_s": 10.300000000000109,
+        "candidate": "center",
+        "feasible": [
+          "low",
+          "center",
+          "high"
+        ],
+        "mode": "random",
+        "scores": null
+      },
+      {
+        "state": "grasp_candidate",
+        "time_s": 10.300000000000109,
+        "candidate": "center",
+        "target_xyz_m": [
+          0.24385486091625147,
+          0.03189444430272832,
+          0.02
+        ],
+        "predicted_site_xyz_m": [
+          0.24375480606167294,
+          0.031875782028472674,
+          0.020474926353102565
+        ],
+        "position_error_m": 0.00048571009385890593,
+        "downward_axis_dot": 0.9999999716911215
+      },
+      {
+        "state": "moving",
+        "time_s": 10.300000000000109,
+        "reason": "close"
+      },
+      {
+        "state": "close",
+        "time_s": 11.80000000000061,
+        "reason": null
+      },
+      {
+        "state": "closing",
+        "time_s": 11.850000000000627,
+        "reason": null
+      },
+      {
+        "state": "gripper_check",
+        "time_s": 12.85000000000096,
+        "reason": "after_closure",
+        "measured_rad": 0.1527593132099263,
+        "plausible": true
+      },
+      {
+        "state": "moving",
+        "time_s": 12.85000000000096,
+        "reason": "transport"
+      },
+      {
+        "state": "transport",
+        "time_s": 14.350000000001462,
+        "reason": null
+      },
+      {
+        "state": "gripper_check",
+        "time_s": 14.400000000001478,
+        "reason": "after_lift",
+        "measured_rad": 0.14757680852657634,
+        "plausible": true
+      },
+      {
+        "state": "box_target",
+        "time_s": 14.400000000001478,
+        "xy_m": [
+          0.05,
+          0.22
+        ]
+      },
+      {
+        "state": "moving",
+        "time_s": 14.400000000001478,
+        "reason": "place"
+      },
+      {
+        "state": "place",
+        "time_s": 15.90000000000198,
+        "reason": null
+      },
+      {
+        "state": "gripper_check",
+        "time_s": 15.950000000001996,
+        "reason": "after_transport",
+        "measured_rad": 0.14689862475348908,
+        "plausible": true
+      },
+      {
+        "state": "moving",
+        "time_s": 15.950000000001996,
+        "reason": "release"
+      },
+      {
+        "state": "release",
+        "time_s": 17.450000000001207,
+        "reason": null
+      },
+      {
+        "state": "releasing",
+        "time_s": 17.50000000000118,
+        "reason": null
+      }
+    ],
+    "depth_checks": [],
+    "grasp_selection": "random",
+    "grasp_frozen": false,
+    "grasp_memory_sha256_before": null,
+    "grasp_memory_sha256_after": null
+  },
+  {
+    "episode": 11,
+    "seed": 1200,
+    "scenario": "cube",
+    "start_xy": [
+      0.1548164188085456,
+      -0.11435548573020068
+    ],
+    "checkpoint_sha256": "974eda64112cb6505fa45d06bc9f74c9f848cc0db4416b8eab86a7021140a142",
+    "horizon_s": 25.0,
+    "bandit_mode": null,
+    "sim_grasp_friction": null,
+    "sim_push_force": null,
+    "shadow_hold_verifier": false,
+    "frozen": false,
+    "experimental_cone_ik": true,
+    "grasp_candidate": "low",
+    "memory_sha256_before": null,
+    "memory_sha256_after": null,
+    "bilateral_gripper_contact": true,
+    "lifted_5cm": true,
+    "settled_placement": true,
+    "max_lift_m": 0.1035,
+    "task": "pick_place",
+    "task_success": true,
+    "capture_path": "datasets/local-rollouts/phase3-heldout-v2/rollout-seed1200-episode11-3100b363823f49f2870ca496d413d9fc.npz",
+    "recovery_events": [
+      {
+        "state": "trigger",
+        "time_s": 4.64999999999971,
+        "reason": "unknown_stationary_cube"
+      },
+      {
+        "state": "moving",
+        "time_s": 4.64999999999971,
+        "reason": "observe"
+      },
+      {
+        "state": "observe",
+        "time_s": 8.599999999999541,
+        "reason": null
+      },
+      {
+        "state": "open",
+        "time_s": 8.649999999999558,
+        "reason": "observed cube at [0.1570212519056445, -0.11050834313037908]"
+      },
+      {
+        "state": "moving",
+        "time_s": 9.349999999999792,
+        "reason": "descend"
+      },
+      {
+        "state": "descend",
+        "time_s": 10.850000000000293,
+        "reason": null
+      },
+      {
+        "state": "grasp_selection",
+        "time_s": 10.90000000000031,
+        "candidate": "low",
+        "feasible": [
+          "low",
+          "center",
+          "high"
+        ],
+        "mode": "random",
+        "scores": null
+      },
+      {
+        "state": "grasp_candidate",
+        "time_s": 10.90000000000031,
+        "candidate": "low",
+        "target_xyz_m": [
+          0.1570212519056445,
+          -0.11050834313037908,
+          0.015
+        ],
+        "predicted_site_xyz_m": [
+          0.15690989592202936,
+          -0.11041017509253133,
+          0.01553728370985627
+        ],
+        "position_error_m": 0.0005574144809912008,
+        "downward_axis_dot": 0.9999999833921119
+      },
+      {
+        "state": "moving",
+        "time_s": 10.90000000000031,
+        "reason": "close"
+      },
+      {
+        "state": "close",
+        "time_s": 12.40000000000081,
+        "reason": null
+      },
+      {
+        "state": "closing",
+        "time_s": 12.450000000000827,
+        "reason": null
+      },
+      {
+        "state": "gripper_check",
+        "time_s": 13.450000000001161,
+        "reason": "after_closure",
+        "measured_rad": 0.15029090304243556,
+        "plausible": true
+      },
+      {
+        "state": "moving",
+        "time_s": 13.450000000001161,
+        "reason": "transport"
+      },
+      {
+        "state": "transport",
+        "time_s": 14.950000000001662,
+        "reason": null
+      },
+      {
+        "state": "gripper_check",
+        "time_s": 15.000000000001679,
+        "reason": "after_lift",
+        "measured_rad": 0.1471075116807038,
+        "plausible": true
+      },
+      {
+        "state": "experimental_cone_ik",
+        "time_s": 15.000000000001679,
+        "target": "place",
+        "direction": [
+          3.935938943670993e-17,
+          0.6427876096865394,
+          -0.7660444431189781
+        ],
+        "position_error_m": 0.0019487376369858528,
+        "downward_axis_dot": 0.7660446037847383
+      },
+      {
+        "state": "box_target",
+        "time_s": 15.000000000001679,
+        "xy_m": [
+          0.05,
+          0.22
+        ]
+      },
+      {
+        "state": "moving",
+        "time_s": 15.000000000001679,
+        "reason": "place"
+      },
+      {
+        "state": "place",
+        "time_s": 16.500000000001734,
+        "reason": null
+      },
+      {
+        "state": "gripper_check",
+        "time_s": 16.550000000001706,
+        "reason": "after_transport",
+        "measured_rad": 0.14661050489190658,
+        "plausible": true
+      },
+      {
+        "state": "moving",
+        "time_s": 16.550000000001706,
+        "reason": "release"
+      },
+      {
+        "state": "release",
+        "time_s": 18.050000000000875,
+        "reason": null
+      },
+      {
+        "state": "releasing",
+        "time_s": 18.100000000000847,
+        "reason": null
+      }
+    ],
+    "depth_checks": [],
+    "grasp_selection": "random",
+    "grasp_frozen": false,
+    "grasp_memory_sha256_before": null,
+    "grasp_memory_sha256_after": null
+  },
+  {
+    "episode": 12,
+    "seed": 1200,
+    "scenario": "cube",
+    "start_xy": [
+      0.16987950501162424,
+      -0.055454084978160866
+    ],
+    "checkpoint_sha256": "974eda64112cb6505fa45d06bc9f74c9f848cc0db4416b8eab86a7021140a142",
+    "horizon_s": 25.0,
+    "bandit_mode": null,
+    "sim_grasp_friction": null,
+    "sim_push_force": null,
+    "shadow_hold_verifier": false,
+    "frozen": false,
+    "experimental_cone_ik": true,
+    "grasp_candidate": "center",
+    "memory_sha256_before": null,
+    "memory_sha256_after": null,
+    "bilateral_gripper_contact": true,
+    "lifted_5cm": true,
+    "settled_placement": true,
+    "max_lift_m": 0.164,
+    "task": "pick_place",
+    "task_success": true,
+    "capture_path": "datasets/local-rollouts/phase3-heldout-v2/rollout-seed1200-episode12-de1fc226d31f4a5eb68e8ff11fd0e63c.npz",
+    "recovery_events": [],
+    "depth_checks": [],
+    "grasp_selection": "random",
+    "grasp_frozen": false,
+    "grasp_memory_sha256_before": null,
+    "grasp_memory_sha256_after": null
+  },
+  {
+    "episode": 13,
+    "seed": 1200,
+    "scenario": "cube",
+    "start_xy": [
+      0.2328036311271036,
+      0.11557384990365588
+    ],
+    "checkpoint_sha256": "974eda64112cb6505fa45d06bc9f74c9f848cc0db4416b8eab86a7021140a142",
+    "horizon_s": 25.0,
+    "bandit_mode": null,
+    "sim_grasp_friction": null,
+    "sim_push_force": null,
+    "shadow_hold_verifier": false,
+    "frozen": false,
+    "experimental_cone_ik": true,
+    "grasp_candidate": "center",
+    "memory_sha256_before": null,
+    "memory_sha256_after": null,
+    "bilateral_gripper_contact": false,
+    "lifted_5cm": false,
+    "settled_placement": false,
+    "max_lift_m": 0.0072,
+    "task": "pick_place",
+    "task_success": false,
+    "capture_path": "datasets/local-rollouts/phase3-heldout-v2/rollout-seed1200-episode13-e760011f77374e3e94dbc6524c711bbb.npz",
+    "recovery_events": [
+      {
+        "state": "trigger",
+        "time_s": 4.749999999999699,
+        "reason": "unknown_empty_gripper"
+      },
+      {
+        "state": "moving",
+        "time_s": 4.749999999999699,
+        "reason": "observe"
+      },
+      {
+        "state": "observe",
+        "time_s": 8.699999999999575,
+        "reason": null
+      },
+      {
+        "state": "open",
+        "time_s": 8.749999999999591,
+        "reason": "observed cube at [0.22847718241315032, 0.13984794563314085]"
+      },
+      {
+        "state": "aborted",
+        "time_s": 9.449999999999825,
+        "reason": "no IK solution with validated pose and sampled path: [{'valid': False, 'in_joint_limits': True, 'position_error_m': 0.010242763731788977, 'downward_axis_dot': 0.9979179941157468, 'site_xyz_m': [0.23646307903894195, 0.14614648208915368, 0.0812116527801721]}, {'valid': False, 'in_joint_limits': True, 'position_error_m': 0.010241549111698939, 'downward_axis_dot': 0.9979184911491308, 'site_xyz_m': [0.23646217653396442, 0.14614567733715608, 0.08121151660415649]}]"
+      }
+    ],
+    "depth_checks": [],
+    "grasp_selection": "random",
+    "grasp_frozen": false,
+    "grasp_memory_sha256_before": null,
+    "grasp_memory_sha256_after": null
+  },
+  {
+    "episode": 14,
+    "seed": 1200,
+    "scenario": "cube",
+    "start_xy": [
+      0.2138508157137953,
+      0.125189710993103
+    ],
+    "checkpoint_sha256": "974eda64112cb6505fa45d06bc9f74c9f848cc0db4416b8eab86a7021140a142",
+    "horizon_s": 25.0,
+    "bandit_mode": null,
+    "sim_grasp_friction": null,
+    "sim_push_force": null,
+    "shadow_hold_verifier": false,
+    "frozen": false,
+    "experimental_cone_ik": true,
+    "grasp_candidate": "center",
+    "memory_sha256_before": null,
+    "memory_sha256_after": null,
+    "bilateral_gripper_contact": true,
+    "lifted_5cm": true,
+    "settled_placement": true,
+    "max_lift_m": 0.1559,
+    "task": "pick_place",
+    "task_success": true,
+    "capture_path": "datasets/local-rollouts/phase3-heldout-v2/rollout-seed1200-episode14-f5da1177357344b99ed47274da557c23.npz",
+    "recovery_events": [],
+    "depth_checks": [],
+    "grasp_selection": "random",
+    "grasp_frozen": false,
+    "grasp_memory_sha256_before": null,
+    "grasp_memory_sha256_after": null
+  },
+  {
+    "episode": 15,
+    "seed": 1200,
+    "scenario": "cube",
+    "start_xy": [
+      0.24976626186887924,
+      0.002346478645244425
+    ],
+    "checkpoint_sha256": "974eda64112cb6505fa45d06bc9f74c9f848cc0db4416b8eab86a7021140a142",
+    "horizon_s": 25.0,
+    "bandit_mode": null,
+    "sim_grasp_friction": null,
+    "sim_push_force": null,
+    "shadow_hold_verifier": false,
+    "frozen": false,
+    "experimental_cone_ik": true,
+    "grasp_candidate": "center",
+    "memory_sha256_before": null,
+    "memory_sha256_after": null,
+    "bilateral_gripper_contact": false,
+    "lifted_5cm": false,
+    "settled_placement": false,
+    "max_lift_m": 0.0,
+    "task": "pick_place",
+    "task_success": false,
+    "capture_path": "datasets/local-rollouts/phase3-heldout-v2/rollout-seed1200-episode15-aa919c45ed154dc491449d6fc12b2f07.npz",
+    "recovery_events": [],
+    "depth_checks": [],
+    "grasp_selection": "random",
+    "grasp_frozen": false,
+    "grasp_memory_sha256_before": null,
+    "grasp_memory_sha256_after": null
+  }
+]

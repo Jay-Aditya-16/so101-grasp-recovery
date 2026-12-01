@@ -1,0 +1,67 @@
+diff --git a/scripts/live_act_eval.py b/scripts/live_act_eval.py
+index 9a23e2b..7fd6401 100644
+--- a/scripts/live_act_eval.py
++++ b/scripts/live_act_eval.py
+@@ -32,6 +32,20 @@ def write_results(path, episodes):
+             os.unlink(temporary)
+
+
++def validate_resume(rows, seed, episodes, checkpoint, horizon, scenario, selection, frozen):
++    """Only resume an ordered, fully scored prefix with the same configuration."""
++    if not isinstance(rows, list) or len(rows) > episodes:
++        raise ValueError('invalid resume result length')
++    for index, row in enumerate(rows):
++        if (row.get('seed') != seed or row.get('episode') != index + 1 or
++                row.get('checkpoint_sha256') != checkpoint or row.get('horizon_s') != horizon or
++                row.get('scenario') != scenario or row.get('grasp_selection') != selection or
++                row.get('grasp_frozen') != frozen or row.get('interrupted') or
++                type(row.get('task_success')) is not bool):
++            raise ValueError('resume results contain mismatched or unscored trial')
++    return rows
++
++
+ def set_sim_grasp_friction(model, friction):
+     """Apply a known sliding-friction perturbation to cube and both jaws."""
+     if not np.isfinite(friction) or not .01 <= friction <= 1.5:
+@@ -179,7 +193,15 @@ def main():
+     parser.add_argument("--bandit-memory", type=Path, help="Persistent Phase III trial memory (single process only)")
+     parser.add_argument("--bandit-frozen", action="store_true", help="Score with existing memory without recording evaluation outcomes")
+     parser.add_argument("--results", type=Path, help="Save episode results as JSON")
++    parser.add_argument("--resume", action="store_true", help="Resume a fully scored results prefix with identical settings")
+     args = parser.parse_args()
++    if args.resume and (not args.results or not args.results.is_file() or args.capture or args.demo_dataset or
++                        not args.recovery or args.bandit_mode or args.scene_check or
++                        (args.grasp_selection == 'bandit' and not args.grasp_frozen) or
++                        args.sim_push_force is not None or args.sim_grasp_friction is not None or args.depth_gate or
++                        args.retry_only or args.grasp_candidate != 'center' or not args.experimental_cone_ik or
++                        not args.recover_unknown_empty or not args.recover_unknown_stationary):
++        parser.error('--resume supports only the documented frozen held-out study configuration')
+     if (args.grasp_selection == 'bandit') != bool(args.grasp_memory):
+         parser.error('--grasp-memory is required only for bandit grasp selection')
+     if args.grasp_frozen and (args.grasp_selection != 'bandit' or not args.grasp_memory.is_file()):
+@@ -273,6 +295,11 @@ def main():
+         from grasp_bandit import GraspBandit
+         grasp_memory = GraspBandit(args.grasp_memory, ('low', 'center', 'high'), seed=args.seed, frozen=args.grasp_frozen)
+     episode_results = []
++    if args.resume:
++        episode_results = validate_resume(json.loads(args.results.read_text()), args.seed, args.episodes,
++                                          checkpoint_sha256, args.seconds, args.scenario,
++                                          args.grasp_selection, args.grasp_frozen)
++    completed_prefix = len(episode_results)
+     for episode in range(args.episodes):
+         memory_before = hashlib.sha256(args.bandit_memory.read_bytes()).hexdigest() if args.bandit_memory and args.bandit_memory.is_file() else None
+         grasp_memory_before = hashlib.sha256(args.grasp_memory.read_bytes()).hexdigest() if args.grasp_memory and args.grasp_memory.is_file() else None
+@@ -287,6 +314,13 @@ def main():
+             empty_evidence_frames = 0
+             stationary_evidence_frames = 0
+         cube = reference[0].tolist() if reference is not None else random_cube(rng)
++        if episode < completed_prefix:
++            if episode_results[episode].get('start_xy') != cube:
++                raise ValueError('resume start position does not match the seeded generator')
++            continue
++        if grasp_memory is not None:
++            # Separate random stream per episode permits deterministic restart.
++            grasp_memory.rng = np.random.default_rng(args.seed + episode)
+         if args.scenario == "drawer":
+             cube = [0.8, 0.8]  # hidden placeholder for the unchanged policy interface
+         with scenario_scene(args.scenario) as scene_kwargs:

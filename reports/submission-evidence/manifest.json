@@ -1,0 +1,217 @@
+[
+  {
+    "file": "README.md",
+    "bytes": 1322,
+    "sha256": "6abb1659e5451ca061687b549ee58d3696e6981d35f763445a4d4a46a982438c"
+  },
+  {
+    "file": "community-updates/benchmark-post.png",
+    "bytes": 190472,
+    "sha256": "3ade45966add0209ebc8bff251491d5689d6e5b7d954caff21f8c06c1b5c9a93"
+  },
+  {
+    "file": "community-updates/proof-of-motion-event.png",
+    "bytes": 248687,
+    "sha256": "2d20f554519b5fb7857ff13a294649c1e4f9cd83c486246937b3e77692a48576"
+  },
+  {
+    "file": "experiment-graphs/cloth-centerline-crossing.jpeg",
+    "bytes": 89816,
+    "sha256": "465bac1dd9675224b1c3924b2685e81382bef7202d209dd15f5400f5a7e4b4f8"
+  },
+  {
+    "file": "experiment-graphs/cloth-final-height.jpeg",
+    "bytes": 84059,
+    "sha256": "649cbf0850d08a3e0cc24627de4b050edf6f8545a1ac0e9757ca6133e84db1a8"
+  },
+  {
+    "file": "experiment-graphs/cloth-paired-fold-metrics.jpeg",
+    "bytes": 103532,
+    "sha256": "c6fff86581f330f4872a1abe6570484444eb255f90c7f4bf1a86d0bff65ca450"
+  },
+  {
+    "file": "experiment-graphs/cloth-right-edge-position.jpeg",
+    "bytes": 87385,
+    "sha256": "5ec5ff749fc783d0ddc0b7106994ee3cb22f83db851779faf0351d6f53185c4a"
+  },
+  {
+    "file": "experiment-graphs/cloth-seeded-misses-and-recovery.jpeg",
+    "bytes": 164057,
+    "sha256": "de22eafeaaae617dac3b38c611d7cd012058a0c15680b9ee800ed885d5428094"
+  },
+  {
+    "file": "experiment-graphs/matched-cube-starts.jpeg",
+    "bytes": 126792,
+    "sha256": "0deb6c43d0db19385defabda83934d72624dd63d69c03a0656f7c2a62d53ba88"
+  },
+  {
+    "file": "experiment-graphs/retry-and-varied-objects.jpeg",
+    "bytes": 119764,
+    "sha256": "ee90ba1a6fc34a2bbb43b8c546c6120054fd8f4d1b12dfe07d68c03282e86598"
+  },
+  {
+    "file": "experiment-graphs/selected-cube-miss-replays.jpeg",
+    "bytes": 69331,
+    "sha256": "582973d74b25d5cee6a283974b0ee007a17fb35bd737e6ba8cd8b24e36ad396e"
+  },
+  {
+    "file": "hardware-and-simulation/WhatsApp Image 2026-11-29 at 23.01.44 (1).jpeg",
+    "bytes": 77858,
+    "sha256": "a6d08b3485d9f2970ab0742647155dc1b1b28ccc6a340f4117d9e8ca9854ef31"
+  },
+  {
+    "file": "hardware-and-simulation/WhatsApp Image 2026-11-29 at 23.01.44.jpeg",
+    "bytes": 57460,
+    "sha256": "ce8989bcbebf084e08a3cdf1395df3b92efecdfd102a3476a2ab3aed18734b34"
+  },
+  {
+    "file": "hardware-and-simulation/WhatsApp Image 2026-11-29 at 23.01.45 (1).jpeg",
+    "bytes": 41711,
+    "sha256": "6b66a00b49a9c4b3dee86b1d08db892d38acdd8dbdf30773a5488e3ea8b1011d"
+  },
+  {
+    "file": "hardware-and-simulation/WhatsApp Image 2026-11-29 at 23.01.45 (2).jpeg",
+    "bytes": 47400,
+    "sha256": "818f7c31299305f28352e61980bd3d8d1fcb5830076ed83bd3c92a9538f37d2a"
+  },
+  {
+    "file": "hardware-and-simulation/WhatsApp Image 2026-11-29 at 23.01.45 (3).jpeg",
+    "bytes": 80637,
+    "sha256": "320a6468d5942270716a36767eb3b8e203f95e43affe1582ae6076b5b003d594"
+  },
+  {
+    "file": "hardware-and-simulation/WhatsApp Image 2026-11-29 at 23.01.45 (4).jpeg",
+    "bytes": 117742,
+    "sha256": "97ded44513b63ff30d7570b33ff8a7aa9bf67bb163e1bac235e0707439e5e768"
+  },
+  {
+    "file": "hardware-and-simulation/WhatsApp Image 2026-11-29 at 23.01.45 (5).jpeg",
+    "bytes": 81847,
+    "sha256": "e916102bdd3b90d38f541c7344a06f9e9dbaa88cf0b94dde6aae296e18bf967b"
+  },
+  {
+    "file": "hardware-and-simulation/WhatsApp Image 2026-11-29 at 23.01.45 (6).jpeg",
+    "bytes": 80913,
+    "sha256": "c5d769cea1938b536459dbdb2420462b0bd5e952f6705b5e1c9726d081be562a"
+  },
+  {
+    "file": "hardware-and-simulation/WhatsApp Image 2026-11-29 at 23.01.45 (7).jpeg",
+    "bytes": 140501,
+    "sha256": "323dced44cb6517aeaf318c093e230517f8d2754b367d3a9cb31b7fbd1c5897c"
+  },
+  {
+    "file": "hardware-and-simulation/WhatsApp Image 2026-11-29 at 23.01.45 (8).jpeg",
+    "bytes": 111851,
+    "sha256": "b2c47f0ceae8da4346b5e20d6343fbe774a3bfb6003ec298d5e8a798e2a3a03f"
+  },
+  {
+    "file": "hardware-and-simulation/WhatsApp Image 2026-11-29 at 23.01.45.jpeg",
+    "bytes": 39642,
+    "sha256": "6b9cdafa56fa076dedfb42617922a17484d14b75680eb0d803974afe69573fae"
+  },
+  {
+    "file": "phase2/README.txt",
+    "bytes": 493,
+    "sha256": "6ada53d4268ce0f08354ac76e62359ea263ee2a5289d6408ef20d1d4f776a8f7"
+  },
+  {
+    "file": "phase2/seed-1001-closing.png",
+    "bytes": 44110,
+    "sha256": "16f0409c61b791aa27ce54a784990556f91bf58dce807a42c0e24997ad950e2d"
+  },
+  {
+    "file": "phase2/seed-1001-successful-recovery.mp4",
+    "bytes": 483862,
+    "sha256": "3de33323ff2771b39927f9f2ea361ef6c0f635a60193ee8a9e24722ec2a2994c"
+  },
+  {
+    "file": "phase2/seed-1020-successful-recovery.mp4",
+    "bytes": 505988,
+    "sha256": "e990d3d9e3c7d048216c288bba660d90371b63031651b3094479fa4f9798cf5d"
+  },
+  {
+    "file": "phase2/seed-1020-transport.png",
+    "bytes": 40808,
+    "sha256": "47057a3622b589fb6cc1c0795052022edd57165b66e275a9ad701c8a390ae352"
+  },
+  {
+    "file": "phase2/seed-1021-place.png",
+    "bytes": 55764,
+    "sha256": "fa1a5c6499df4220a08581b336f2a5aeb0faf1fa39b7abdd71500cec24cf6b88"
+  },
+  {
+    "file": "phase2/seed-1021-successful-recovery.mp4",
+    "bytes": 493796,
+    "sha256": "783eaaa26e19de0dd8e8d61a1154d6ad1ee7ed1d0d01617d16b153e1d18a512f"
+  },
+  {
+    "file": "phase2/seed-1022-releasing.png",
+    "bytes": 49640,
+    "sha256": "d27fcc3978478808758953a9775eb776f699bb3c57374df058aa05086196f396"
+  },
+  {
+    "file": "phase2/seed-1022-successful-recovery.mp4",
+    "bytes": 469486,
+    "sha256": "a61298be9301f485f089b9ec6d6500b6352baadfb69455f5a9f4b37e78a745e3"
+  },
+  {
+    "file": "reports/Day 6 EF Starter Jay Aditya.docx",
+    "bytes": 1833455,
+    "sha256": "f65eb3eee515f02716db6385491934d82584512ca17e3af2e3666d7506091b25"
+  },
+  {
+    "file": "reports/Day 6 EF Starter Jay Aditya.pdf",
+    "bytes": 2371162,
+    "sha256": "80b88bbfdd819c12c99efc76c11cdf33841da5df71e8fa53909c6cc683f948e3"
+  },
+  {
+    "file": "varied-simulation/WhatsApp Image 2026-11-30 at 21.18.54 (1).jpeg",
+    "bytes": 38134,
+    "sha256": "63286147905ad8b65917bd972e3da16365caafe700ce6daec7a83c70902a709c"
+  },
+  {
+    "file": "varied-simulation/WhatsApp Image 2026-11-30 at 21.18.54 (2).jpeg",
+    "bytes": 36056,
+    "sha256": "bca9377cca8465e0141d516c27bcb82dfaba368584982135baf8155f1478e787"
+  },
+  {
+    "file": "varied-simulation/WhatsApp Image 2026-11-30 at 21.18.54 (3).jpeg",
+    "bytes": 38639,
+    "sha256": "888ccb1976abd5d72ec634ff35bcdf40075a018eecc0f785e8ee1ccb76deafd0"
+  },
+  {
+    "file": "varied-simulation/WhatsApp Image 2026-11-30 at 21.18.54.jpeg",
+    "bytes": 37674,
+    "sha256": "97da245f36c6fc3f928c9933995680f40e942eb6985c77bb0264ff604c0b2847"
+  },
+  {
+    "file": "varied-simulation/WhatsApp Image 2026-11-30 at 21.18.55 (1).jpeg",
+    "bytes": 52740,
+    "sha256": "1dec6823a81b324d7704c9f148dab0a293cff6e5b1533e7f3fe6fbe2717a7470"
+  },
+  {
+    "file": "varied-simulation/WhatsApp Image 2026-11-30 at 21.18.55.jpeg",
+    "bytes": 35998,
+    "sha256": "5d8857898eca24a6b0f4ac1bc3597386686f9167db51323cbf7ee025893955d2"
+  },
+  {
+    "file": "world-model-graphs/WhatsApp Image 2026-11-28 at 21.29.23 (1).jpeg",
+    "bytes": 131112,
+    "sha256": "5dcfb0973777428f79981eca14e0fd3a1c073eebdf3d079f3e1d8e5dd18335f2"
+  },
+  {
+    "file": "world-model-graphs/WhatsApp Image 2026-11-28 at 21.29.23.jpeg",
+    "bytes": 131112,
+    "sha256": "5dcfb0973777428f79981eca14e0fd3a1c073eebdf3d079f3e1d8e5dd18335f2"
+  },
+  {
+    "file": "world-model-graphs/WhatsApp Image 2026-11-28 at 21.29.24 (1).jpeg",
+    "bytes": 97398,
+    "sha256": "699d44dea4f3bacddae7dd6f4c8a7560e4f243ed8dcf3b1a96c6a4d9c63b8d0c"
+  },
+  {
+    "file": "world-model-graphs/WhatsApp Image 2026-11-28 at 21.29.24.jpeg",
+    "bytes": 97398,
+    "sha256": "699d44dea4f3bacddae7dd6f4c8a7560e4f243ed8dcf3b1a96c6a4d9c63b8d0c"
+  }
+]
