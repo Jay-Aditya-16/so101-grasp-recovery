@@ -39,14 +39,19 @@ class RecoveryController:
         feasible = {}
         for name, height in self.grasp_heights.items():
             target = np.array([*self.xy, height])
-            for seed in (self.robot.q_arm, self.robot.model.key_qpos[0, self.robot.arm_qadr].copy()):
-                scratch = mujoco.MjData(self.robot.model)
-                scratch.qpos[:] = self.robot.data.qpos
-                scratch.qpos[self.robot.arm_qadr] = seed
-                q, _ = solve_ik(self.robot.model, scratch, SITE, target, DOWN, ARM_JOINTS)
-                check = check_pose(self.robot, q, target, min_direction_dot=.98)
-                if check['valid'] and inspect_path(self.robot, self.robot.q_arm, q, allow_cube_contact=True)['first_penetration'] is None:
-                    feasible[name] = (q.copy(), target, check)
+            # Match target(..., 'close', allow_cube_contact=True): try the
+            # downward solver and then its position-only orientation fallback.
+            for direction in (DOWN, None):
+                for seed in (self.robot.q_arm, self.robot.model.key_qpos[0, self.robot.arm_qadr].copy()):
+                    scratch = mujoco.MjData(self.robot.model)
+                    scratch.qpos[:] = self.robot.data.qpos
+                    scratch.qpos[self.robot.arm_qadr] = seed
+                    q, _ = solve_ik(self.robot.model, scratch, SITE, target, direction, ARM_JOINTS)
+                    check = check_pose(self.robot, q, target, min_direction_dot=.90 if direction is None else .98)
+                    if check['valid'] and inspect_path(self.robot, self.robot.q_arm, q, allow_cube_contact=True)['first_penetration'] is None:
+                        feasible[name] = (q.copy(), target, check)
+                        break
+                if name in feasible:
                     break
         if not feasible:
             self.log('aborted', 'no feasible grasp candidate')

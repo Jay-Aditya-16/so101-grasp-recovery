@@ -81,3 +81,17 @@ def test_result_checkpoint_preserves_interruption(tmp_path):
     rows = [{'task_success': True}, {'task_success': None, 'interrupted': True}]
     write_results(path, rows)
     assert json.loads(path.read_text()) == rows
+
+
+def test_candidate_screen_includes_fixed_controller_ik_fallback(monkeypatch):
+    robot = setup(monkeypatch, set())
+    ik = sys.modules['common.ik']
+    ik.solve_ik = lambda m, d, site, target, direction, joints: (np.array([target[2], int(direction is None), 0, 0, 0]), 0.)
+    monkeypatch.setattr(module, 'check_pose', lambda robot, q, target, min_direction_dot: {
+        'valid': q[0] == .025 and q[1] == 1 and min_direction_dot == .90,
+        'site_xyz_m': target.tolist(), 'position_error_m': 0., 'downward_axis_dot': .95})
+    c = module.RecoveryController(robot, grasp_selection='random')
+    c.xy = np.array([.2,-.03]); c.move = lambda *a, **k: None
+    c.select_grasp()
+    assert c.grasp_candidate == 'high'
+    assert c.grasp_selection_record['feasible'] == ['high']

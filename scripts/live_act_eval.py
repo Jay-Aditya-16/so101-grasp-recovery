@@ -408,13 +408,20 @@ def main():
                 capture["reward"].append(float(placed))
 
             policy.reset()
+            interrupted_by_signal = False
             with mujoco.viewer.launch_passive(robot.model, robot.data) as viewer:
                 viewer.cam.type = mujoco.mjtCamera.mjCAMERA_FIXED
                 viewer.cam.fixedcamid = robot.model.camera("fixed").id
-                result = rollout(robot, viewer, get_action, FPS, args.seconds,
-                                 on_step=capture_step if capture_path else None,
-                                 task="drawer" if args.scenario == "drawer" else "pick_place", scenario=args.scenario)
-                if capture_path and capture["action"]:
+                try:
+                    result = rollout(robot, viewer, get_action, FPS, args.seconds,
+                                     on_step=capture_step if capture_path else None,
+                                     task="drawer" if args.scenario == "drawer" else "pick_place", scenario=args.scenario)
+                except KeyboardInterrupt:
+                    # A signal may arrive between image and action writes, so
+                    # do not export a potentially misaligned partial capture.
+                    interrupted_by_signal = True
+                    result = None
+                if capture_path and capture["action"] and not interrupted_by_signal:
                     observe()
         if grasp_memory is not None:
             from grasp_bandit import simulator_task_reward
@@ -441,7 +448,7 @@ def main():
             print(f"Phase III trial: {trial}", flush=True)
         memory_after = hashlib.sha256(args.bandit_memory.read_bytes()).hexdigest() if args.bandit_memory and args.bandit_memory.is_file() else None
         grasp_memory_after = hashlib.sha256(args.grasp_memory.read_bytes()).hexdigest() if args.grasp_memory and args.grasp_memory.is_file() else None
-        if capture_path and capture["action"]:
+        if capture_path and capture["action"] and not interrupted_by_signal:
             n = len(capture["action"])
             terminated = np.zeros(n, dtype=bool)
             terminated[-1] = bool(result and result["task_success"])
@@ -475,7 +482,7 @@ def main():
             episode_results.append({'episode': episode + 1, 'seed': args.seed, 'scenario': args.scenario,
                                     'start_xy': cube, 'interrupted': True, 'task_success': None,
                                     'checkpoint_sha256': checkpoint_sha256, 'horizon_s': args.seconds,
-                                    'capture_path': str(capture_path) if capture_path and capture['action'] else None})
+                                    'capture_path': str(capture_path) if capture_path and capture['action'] and not interrupted_by_signal else None})
             if args.results:
                 write_results(args.results, episode_results)
             break
