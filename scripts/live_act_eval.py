@@ -4,14 +4,32 @@ import argparse
 from collections import deque
 import hashlib
 import json
+import os
 from pathlib import Path
 import sys
+import tempfile
 import time
 import uuid
 
 import mujoco
 import mujoco.viewer
 import numpy as np
+
+
+def write_results(path, episodes):
+    """Checkpoint completed and interrupted outcomes after every episode."""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(mode='w', dir=path.parent, delete=False) as f:
+            temporary = f.name
+            json.dump(episodes, f, indent=2, allow_nan=False)
+            f.write('\n')
+        os.replace(temporary, path)
+    finally:
+        if temporary and os.path.exists(temporary):
+            os.unlink(temporary)
 
 
 def set_sim_grasp_friction(model, friction):
@@ -152,6 +170,9 @@ def main():
     parser.add_argument("--sim-push-force", type=float, help="Experimental external cube push in newtons during recovery descent")
     parser.add_argument("--sim-grasp-friction", type=float, help="Experimental cube and jaw sliding-friction perturbation")
     parser.add_argument("--grasp-candidate", choices=("low", "center", "high"), default="center", help="Simulator-only cube contact-height experiment")
+    parser.add_argument("--grasp-selection", choices=("fixed", "random", "bandit"), default="fixed", help="Experimental feasible grasp selection in simulation")
+    parser.add_argument("--grasp-memory", type=Path, help="Single-writer experimental grasp memory")
+    parser.add_argument("--grasp-frozen", action="store_true", help="Do not update grasp memory during evaluation")
     parser.add_argument("--experimental-cone-ik", action="store_true", help="Simulator-only tilted IK search fallback")
     parser.add_argument("--retry-only", action="store_true", help="After return-to-view, reset ACT instead of using object-aware recovery")
     parser.add_argument("--bandit-mode", choices=("shadow", "active"), help="Experimental simulator placement ranking; shadow preserves Phase II ordering")
@@ -159,6 +180,12 @@ def main():
     parser.add_argument("--bandit-frozen", action="store_true", help="Score with existing memory without recording evaluation outcomes")
     parser.add_argument("--results", type=Path, help="Save episode results as JSON")
     args = parser.parse_args()
+    if (args.grasp_selection == 'bandit') != bool(args.grasp_memory):
+        parser.error('--grasp-memory is required only for bandit grasp selection')
+    if args.grasp_frozen and (args.grasp_selection != 'bandit' or not args.grasp_memory.is_file()):
+        parser.error('--grasp-frozen requires an existing grasp memory')
+    if args.grasp_selection != 'fixed' and (not args.recovery or args.retry_only or args.scenario != 'cube' or args.scene_check or args.bandit_mode or args.grasp_candidate != 'center'):
+        parser.error('experimental grasp selection requires cube recovery and no placement bandit')
     if bool(args.bandit_mode) != bool(args.bandit_memory):
         parser.error("--bandit-mode and --bandit-memory must be provided together")
     if args.bandit_frozen and (not args.bandit_mode or not args.bandit_memory.is_file()):
@@ -241,9 +268,14 @@ def main():
     if args.bandit_mode:
         from placement_bandit import PlacementBandit
         bandit = PlacementBandit(args.bandit_memory)
+    grasp_memory = None
+    if args.grasp_selection == 'bandit':
+        from grasp_bandit import GraspBandit
+        grasp_memory = GraspBandit(args.grasp_memory, ('low', 'center', 'high'), seed=args.seed, frozen=args.grasp_frozen)
     episode_results = []
     for episode in range(args.episodes):
         memory_before = hashlib.sha256(args.bandit_memory.read_bytes()).hexdigest() if args.bandit_memory and args.bandit_memory.is_file() else None
+        grasp_memory_before = hashlib.sha256(args.grasp_memory.read_bytes()).hexdigest() if args.grasp_memory and args.grasp_memory.is_file() else None
         capture_path = args.capture
         if not args.scene_check and capture_path is None and not args.no_capture:
             capture_path = args.capture_dir / f"rollout-seed{args.seed}-episode{episode + 1}-{uuid.uuid4().hex}.npz"
@@ -265,7 +297,8 @@ def main():
             from phase2_controller import RecoveryController
             recovery = RecoveryController(robot, FPS, depth_gate=depth_gate, depth_view=args.depth_view,
                                           retry_only=args.retry_only, bandit=bandit, bandit_mode=args.bandit_mode,
-                                          experimental_cone_ik=args.experimental_cone_ik, grasp_candidate=args.grasp_candidate)
+                                          experimental_cone_ik=args.experimental_cone_ik, grasp_candidate=args.grasp_candidate,
+                                          grasp_selection=args.grasp_selection, grasp_memory=grasp_memory, grasp_seed=args.seed + episode)
         if reference is not None and not np.allclose(robot.data.qpos[:6], reference[2][0], atol=1e-4):
             raise RuntimeError("The recorded and simulated initial joint positions differ")
         wrist_history, gripper_history = deque(maxlen=3), deque(maxlen=3)
@@ -383,6 +416,18 @@ def main():
                                  task="drawer" if args.scenario == "drawer" else "pick_place", scenario=args.scenario)
                 if capture_path and capture["action"]:
                     observe()
+        if grasp_memory is not None:
+            from grasp_bandit import simulator_task_reward
+            selection = recovery.grasp_selection_record
+            # Full-task reward is a simulator label, not a physical grasp verifier.
+            # Unfinished, censored, or pre-lift trials never train the memory.
+            reward = simulator_task_reward(selection, recovery.events, recovery.state, result)
+            if reward is not None and not args.grasp_frozen:
+                grasp_memory.update(uuid.uuid4().hex, 'fixed_red_cube_assumed_single_class', selection['candidate'],
+                                    reward, verified=True, evidence='simulator_full_task_outcome', seed=args.seed)
+                recovery.events.append({'state': 'grasp_memory_update', 'time_s': float(robot.data.time),
+                                        'candidate': selection['candidate'], 'reward': reward,
+                                        'evidence': 'simulator_full_task_outcome'})
         if bandit is not None:
             from placement_bandit import verified_outcome, summarize_trial
             record = verified_outcome(recovery.bandit_selection, recovery.events, result, float(robot.data.time),
@@ -395,6 +440,7 @@ def main():
             recovery.events.append({"state": "bandit_trial", "time_s": float(robot.data.time), **trial})
             print(f"Phase III trial: {trial}", flush=True)
         memory_after = hashlib.sha256(args.bandit_memory.read_bytes()).hexdigest() if args.bandit_memory and args.bandit_memory.is_file() else None
+        grasp_memory_after = hashlib.sha256(args.grasp_memory.read_bytes()).hexdigest() if args.grasp_memory and args.grasp_memory.is_file() else None
         if capture_path and capture["action"]:
             n = len(capture["action"])
             terminated = np.zeros(n, dtype=bool)
@@ -413,7 +459,9 @@ def main():
                                 depth_view=args.depth_view if args.depth_gate else None,
                                 recover_unknown_empty=args.recover_unknown_empty,
                                 recover_unknown_stationary=args.recover_unknown_stationary, retry_only=args.retry_only,
-                                experimental_cone_ik=args.experimental_cone_ik, grasp_candidate=args.grasp_candidate)
+                                experimental_cone_ik=args.experimental_cone_ik, grasp_candidate=recovery.grasp_candidate,
+                                grasp_selection=args.grasp_selection, grasp_frozen=args.grasp_frozen,
+                                grasp_memory_sha256_before=grasp_memory_before, grasp_memory_sha256_after=grasp_memory_after)
             if reference is not None:
                 capture["reference_action"] = reference[1]
                 capture["reference_joint_state"] = reference[2]
@@ -424,6 +472,12 @@ def main():
             print(f"Saved {n} transitions to {capture_path}", flush=True)
         if result is None:
             print("Viewer closed. Episode stopped without a score.")
+            episode_results.append({'episode': episode + 1, 'seed': args.seed, 'scenario': args.scenario,
+                                    'start_xy': cube, 'interrupted': True, 'task_success': None,
+                                    'checkpoint_sha256': checkpoint_sha256, 'horizon_s': args.seconds,
+                                    'capture_path': str(capture_path) if capture_path and capture['action'] else None})
+            if args.results:
+                write_results(args.results, episode_results)
             break
         summary = {"episode": episode + 1, "seed": args.seed, "scenario": args.scenario, "start_xy": cube,
                    "checkpoint_sha256": checkpoint_sha256, "horizon_s": args.seconds, "bandit_mode": args.bandit_mode,
@@ -432,11 +486,15 @@ def main():
         if args.recovery:
             summary["recovery_events"] = recovery.events
             summary["depth_checks"] = recovery.depth_checks
+            summary["grasp_candidate"] = recovery.grasp_candidate
+            summary["grasp_selection"] = args.grasp_selection
+            summary["grasp_frozen"] = args.grasp_frozen
+            summary["grasp_memory_sha256_before"] = grasp_memory_before
+            summary["grasp_memory_sha256_after"] = grasp_memory_after
         episode_results.append(summary)
+        if args.results:
+            write_results(args.results, episode_results)
         print(json.dumps(summary), flush=True)
-    if args.results:
-        args.results.parent.mkdir(parents=True, exist_ok=True)
-        args.results.write_text(json.dumps(episode_results, indent=2) + "\n")
 
 
 if __name__ == "__main__":
